@@ -1,0 +1,142 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background-color: pink;
+  overflow:hidden;
+}
+
+.scene{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  transition:1s ease;
+}
+
+.scene.active{
+  opacity:1;
+}
+
+/* Gift */
+.gift{
+  position:relative;
+  width:120px;
+  height:100px;
+}
+
+.box{
+  width:120px;
+  height:80px;
+  background:#c0392b;
+  border-radius:8px;
+}
+
+.lid{
+  width:120px;
+  height:40px;
+  background:#f1c40f;
+  position:absolute;
+  top:-40px;
+  border-radius:8px 8px 0 0;
+  transition:0.6s;
+}
+
+.gift.open .lid{
+  transform:translateY(-30px) rotate(-20deg);
+}
+
+/* Items */
+.items{
+  position:absolute;
+  top:40%;
+  display:flex;
+  gap:20px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:1s;
+}
+
+.items.show{
+  opacity:1;
+  transform:translateY(-30px);
+}
+
+.caption{
+  position:absolute;
+  bottom:20%;
+  font-size:18px;
+  color:#555;
+  opacity:0;
+  transition:1s;
+  border: 8px;  
+}
+
+.caption.show{
+  opacity:1;
+}
+
+/* Plane */
+.plane{
+  font-size:50px;
+  position:absolute;
+  left:-100px;
+  top:60%;
+}
+
+.fly{
+  animation:fly 4s forwards;
+}
+
+@keyframes fly{
+  0%{ left:-100px; top:60%; }
+  50%{ left:40%; top:75%; }
+  100%{ left:120%; top:30%; }
+}
+
+.tag{
+  margin-top:80px;
+  background:#ff4d6d;
+  padding:10px 20px;
+  border-radius:20px;
+  color:white;
+  opacity:0;
+  transition:1s;
+}
+
+.tag.show{
+  opacity:1;
+}
+
+/* Envelope */
+.envelope{
+  font-size:60px;
+  animation:pop 1s infinite alternate;
+}
+
+@keyframes pop{
+  from{ transform:scale(1); }
+  to{ transform:scale(1.1); }
+}
+
+/* Final Scene */
+.person{
+  font-size:60px;
+}
+
+.board{
+  margin-top:20px;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+  color:#444;
+}
